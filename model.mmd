@@ -1,0 +1,37 @@
+
+erDiagram
+    SUPPLIER ||--o{ CONTRACT : receives
+    PROJECT ||--o{ CONTRACT : awards
+    CONTRACT ||--o{ EMPLOYMENT : tracks
+
+    SUPPLIER {
+        string supplier_id PK
+        string supplier_name
+        string country
+        string supplier_province
+    }
+
+    PROJECT {
+        string project_id PK
+        string project_name
+        string sector
+        string project_province
+    }
+
+    CONTRACT {
+        string contract_id PK
+        string supplier_id FK
+        string project_id FK
+        date contract_date
+        number contract_value
+        string contract_type
+        string status
+    }
+
+    EMPLOYMENT {
+        string employment_id PK
+        string contract_id FK
+        date reporting_date
+        number national_workers
+        number foreign_workers
+    }
